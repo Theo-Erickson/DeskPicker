@@ -4,6 +4,7 @@
 #   ./build.sh                 this machine (osx-arm64, osx-x64, linux-x64 or linux-arm64)
 #   ./build.sh linux-arm64     another target
 # On macOS the result is dist/<target>/DeskPicker.app (ad-hoc signed); elsewhere it's dist/<target>/DeskPicker.
+# VERSION=1.2.3 ./build.sh   stamps that version instead of the one in src/DeskPicker.csproj.
 set -e
 cd "$(dirname "$0")"
 
@@ -17,15 +18,18 @@ if [ -z "$RID" ]; then
   esac
 fi
 
+VERSION="${VERSION:-$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/DeskPicker.csproj)}"
+
 OUT="dist/$RID"
 rm -rf "$OUT"
-dotnet publish src/DeskPicker.csproj -c Release -r "$RID" -o "$OUT" -nologo
+dotnet publish src/DeskPicker.csproj -c Release -r "$RID" -o "$OUT" -nologo -p:Version="$VERSION"
 chmod +x "$OUT/DeskPicker"
 
 case "$RID" in
   osx-*)
     # Wrap it in an app bundle so it opens from Finder and the Dock.
-    VERSION=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/DeskPicker.csproj)
+    # The bundle wants plain numbers: 0.2.0-beta.1 becomes 0.2.0.
+    BUNDLE_VERSION="${VERSION%%[-+]*}"
     APP="$OUT/DeskPicker.app"
     mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
     mv "$OUT/DeskPicker" "$APP/Contents/MacOS/DeskPicker"
@@ -49,8 +53,8 @@ case "$RID" in
   <key>CFBundleName</key><string>DeskPicker</string>
   <key>CFBundleDisplayName</key><string>DeskPicker</string>
   <key>CFBundleIdentifier</key><string>io.github.theo-erickson.deskpicker</string>
-  <key>CFBundleVersion</key><string>$VERSION</string>
-  <key>CFBundleShortVersionString</key><string>$VERSION</string>
+  <key>CFBundleVersion</key><string>$BUNDLE_VERSION</string>
+  <key>CFBundleShortVersionString</key><string>$BUNDLE_VERSION</string>
   <key>CFBundleExecutable</key><string>DeskPicker</string>
   <key>CFBundleIconFile</key><string>deskpicker.icns</string>
   <key>CFBundlePackageType</key><string>APPL</string>

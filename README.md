@@ -75,6 +75,8 @@ Needs the [.NET 10 SDK](https://dot.net).
 - Windows: `build.cmd`, which builds `DeskPicker.exe` here.
 - macOS / Linux: `./build.sh`, which builds into `dist/<target>/` (a `.app` on macOS).
 
+Releases are built by GitHub Actions ([release.yml](.github/workflows/release.yml)). Pushing a tag such as `v0.2.0` builds Windows, macOS (Apple silicon and Intel) and Linux (x64 and arm64), then publishes them as a GitHub Release. To build every commit as well, set the repository variable `BUILD_EVERY_COMMIT` to `true`. Those builds appear as run artifacts and don't create a release.
+
 ## Platforms
 
 | | Windows | macOS | Linux (shiftkey/desktop: .deb and Flatpak) |
