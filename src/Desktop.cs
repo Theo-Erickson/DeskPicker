@@ -30,8 +30,16 @@ namespace DeskPicker
 
         static bool IsFlatpak(string exe) { return exe != null && exe.EndsWith(Flatpak, StringComparison.Ordinal); }
 
-        // Folders for new profiles sit next to the default one.
-        public static string ProfilesRoot { get { return Path.GetDirectoryName(DefaultDir); } }
+        // Folders for new profiles sit next to the default one. DESKPICKER_PROFILES_ROOT moves
+        // them, so the README recording shows no real user folder.
+        public static string ProfilesRoot
+        {
+            get
+            {
+                string root = Environment.GetEnvironmentVariable("DESKPICKER_PROFILES_ROOT");
+                return string.IsNullOrWhiteSpace(root) ? Path.GetDirectoryName(DefaultDir) : root;
+            }
+        }
 
         // The newest installed Desktop, or null. On Windows, Squirrel keeps a few versions
         // side by side in app-x.y.z folders.

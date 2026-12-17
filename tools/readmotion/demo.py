@@ -8,6 +8,7 @@ built from src/ when it is missing or older than the source.
     python demo.py --build   just build it (do this before capture: building is slow)
 """
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -17,6 +18,9 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 DEMO = HERE / ".work" / "demo"
 EXE = DEMO / "DeskPicker.exe"
+# Data folders go somewhere neutral, since the app shows their full paths and a path
+# under the user folder would put the Windows username in the README.
+DATA = Path(r"C:\DeskPickerDemo")
 
 
 def stale() -> bool:
@@ -36,7 +40,7 @@ def seed() -> None:
     profiles = json.loads((HERE / "demo_profiles.json").read_text(encoding="utf-8"))
     for p in profiles:
         # each demo profile gets a data folder of its own, inside .work
-        p["dataDir"] = str(DEMO / "data" / p.pop("folder"))
+        p["dataDir"] = str(DATA / p.pop("folder"))
     (DEMO / "profiles.json").write_text(json.dumps(profiles, indent=2), encoding="utf-8")
 
 
@@ -44,6 +48,7 @@ if __name__ == "__main__":
     build()
     if "--build" in sys.argv:
         sys.exit(0)
-    shutil.rmtree(DEMO / "data", ignore_errors=True)
+    shutil.rmtree(DATA, ignore_errors=True)
     seed()
-    sys.exit(subprocess.call([str(EXE)], cwd=DEMO))
+    env = dict(os.environ, DESKPICKER_PROFILES_ROOT=str(DATA))   # New profile's default too
+    sys.exit(subprocess.call([str(EXE)], cwd=DEMO, env=env))
