@@ -81,6 +81,14 @@ def type_text(text, per=0.09):
             u.keybd_event(0x10, 0, 2, 0)
 
 
+def wheel(x, y, notches):
+    """Scrolls at (x, y), relative to the window: positive is up."""
+    glide(x, y, 0.3)
+    for _ in range(abs(notches)):
+        u.mouse_event(0x0800, 0, 0, 120 if notches > 0 else -120, 0)
+        time.sleep(0.03)
+
+
 def wait(s):
     time.sleep(s)
 
@@ -115,25 +123,26 @@ def play():
 
     # 0. the profiles: hover along the cards
     at(0, 0.3)
-    glide(300, 380, 0.9); wait(0.4)
-    glide(770, 380, 0.9); wait(0.4)
-    glide(1230, 380, 0.9)
+    glide(300, 450, 0.9); wait(0.4)
+    glide(760, 450, 0.9); wait(0.4)
+    glide(1220, 450, 0.9)
     # 1. a new profile gets its own folder, named as you type
     at(1)
-    click(303, 700, after=0.9)
+    click(180, 718, after=0.9)
     type_text("Client")
-    at(1, 4.6)
+    at(1, 4.3)
     key(0x1B, after=0.1)                     # Esc
+    wheel(760, 650, 10)                      # opening New profile scrolled the list down
     # 2. each profile commits as its own name and email
     at(2)
-    click(780, 475, after=0.7)               # Work's "..." menu
-    click(545, 549, after=0.2)               # Edit...
+    click(955, 279, after=0.7)               # Work's "..." menu
+    click(718, 353, after=0.2)               # Edit...
     at(2, 4.6)
     key(0x1B, after=0.1)
     # 3. open one: its own GitHub Desktop, running next to the others
     at(3)
     before = set(windows_called("GitHub Desktop"))
-    click(194, 476, after=0.2)               # Personal's Open
+    click(464, 461, after=0.2)               # Personal's GitHub mark: Open
     end = time.time() + 3.5
     while time.time() < end:
         new = [w for w in windows_called("GitHub Desktop") if w not in before]

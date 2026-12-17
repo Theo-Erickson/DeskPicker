@@ -34,7 +34,7 @@ GitHub Desktop only keeps one GitHub.com account at a time. DeskPicker gives eac
 </table>
 
 > [!NOTE]
-> Windows is where DeskPicker is tested. The macOS and Linux builds run but are untested; see [Platforms](#platforms).
+> Windows is where DeskPicker is used day to day. macOS and Linux are checked in CI but not yet on a real desktop; see [Platforms](#platforms).
 
 ## What it does
 
@@ -66,7 +66,7 @@ Every clip is the real project, recorded with Readmotion. Nothing is mocked up.
 
 1. Build it (see [Build](#build)) and run `DeskPicker.exe`. The Main profile is GitHub Desktop's normal folder.
 2. Click **New profile**, name it, and optionally give it a GitHub login and a commit name and email.
-3. Click **Open**, then sign in from that copy's window as usual.
+3. Click the profile's GitHub mark to open its own GitHub Desktop, then sign in from that window as usual.
 
 ## Build
 

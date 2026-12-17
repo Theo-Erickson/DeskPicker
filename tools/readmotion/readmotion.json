@@ -91,7 +91,7 @@
   "readme": {
     "name": "DeskPicker",
     "tagline": "Accounts, side by side",
-    "note": "Windows is where DeskPicker is tested. The macOS and Linux builds run but are untested; see [Platforms](#platforms).",
+    "note": "Windows is where DeskPicker is used day to day. macOS and Linux are checked in CI but not yet on a real desktop; see [Platforms](#platforms).",
     "badges": [
       {
         "label": "version",
@@ -138,8 +138,15 @@
         "text": "Sign-in hand-off on Windows",
         "done": true
       },
-      "Test on macOS and Linux",
-      "Sign-in hand-off on macOS and Linux",
+      {
+        "text": "Test on macOS and Linux (in CI)",
+        "done": true
+      },
+      {
+        "text": "Sign-in hand-off on macOS and Linux",
+        "done": true
+      },
+      "A real browser sign-in on a Mac and a Linux desktop (CI uses a stand-in link)",
       "Signed-in badge on macOS and Linux"
     ],
     "sections": [
